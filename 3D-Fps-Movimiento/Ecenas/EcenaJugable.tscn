@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=3 uid="uid://orepuwinb0sh"]
+
+[ext_resource type="PackedScene" uid="uid://c5w4fnw72g0ad" path="res://Ecenas/Jugador.tscn" id="1_txlt5"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mguxo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_txlt5"]
+albedo_color = Color(0.17219998, 0.82, 0.20458993, 1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_txlt5"]
+data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_txlt5"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_31un8"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_1iq0r"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[node name="EcenaJugable" type="Node3D"]
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.50000006, 0.8660254, 0, -0.8660254, -0.50000006, 0, 16, 0)
+
+[node name="Piso" type="MeshInstance3D" parent="."]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+mesh = SubResource("PlaneMesh_mguxo")
+surface_material_override/0 = SubResource("StandardMaterial3D_txlt5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Piso"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Piso/StaticBody3D"]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_txlt5")
+
+[node name="Pared" type="MeshInstance3D" parent="."]
+transform = Transform3D(5.196152, 0, -0.5, 0, 4, 0, 3, 0, 0.8660254, -5, 2, 5)
+mesh = SubResource("BoxMesh_txlt5")
+skeleton = NodePath("../Cubo")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Pared"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pared/StaticBody3D"]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_31un8")
+
+[node name="Cubo" type="MeshInstance3D" parent="."]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 2, 4, 0.5, 5)
+mesh = SubResource("BoxMesh_txlt5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cubo"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cubo/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_1iq0r")
+
+[node name="Jugador" parent="." instance=ExtResource("1_txlt5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
